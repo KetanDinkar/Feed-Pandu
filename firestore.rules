@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Each parent can only read and write their own progress document.
+    match /users/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid && validProgress(request.resource.data);
+      allow delete: if false;
+    }
+    function validProgress(d) {
+      return d.keys().hasOnly(['stars', 'games', 'updatedAt'])
+        && d.get('stars', 0) is int && d.get('stars', 0) >= 0 && d.get('stars', 0) <= 100000
+        && d.get('games', 0) is int && d.get('games', 0) >= 0 && d.get('games', 0) <= 100000;
+    }
+  }
+}
