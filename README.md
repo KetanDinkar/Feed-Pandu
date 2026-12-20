@@ -8,7 +8,6 @@
 |---|---|
 | 🎮 **Live link** | https://feed-the-pandu-78b65.web.app/ |
 | 👨‍👩‍👧 **Test parents** | **Parent 1:** `parent1@gmail.com` / `1234567` · **Parent 2:** `parent2@gmail.com` / `12345678` |
-| 💻 **Repo** | TODO |
 | 💬 **AI tools and chats** | **Claude:** game programming · **Gemini:** Pandu design and Firebase setup · Screenshots of the game and my chats are in `screenshots/` |
 
 ---
@@ -67,4 +66,11 @@ Files: `index.html`, `style.css`, `game.js`, `images/`.
 
 ## Time spent
 
-TODO hours.
+**Total: about 4.5 hours**
+
+| Part | Time |
+|---|---|
+| Front end (screens, garden, Pandu animations, game flow) | 1.5 to 2 hours |
+| Learning how to integrate with Firebase (login integration, Firestore, hosting) | about 2.5 to 3 hours |
+
+Firebase took longer than the front end because it was new to me.
