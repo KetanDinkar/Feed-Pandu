@@ -8,6 +8,7 @@
 |---|---|
 | 🎮 **Live link** | https://feed-the-pandu-78b65.web.app/ |
 | 👨‍👩‍👧 **Test parents** | **Parent 1:** `parent1@gmail.com` / `1234567` · **Parent 2:** `parent2@gmail.com` / `12345678` |
+| 💻 **Repo** | https://github.com/KetanDinkar/Feed-Pandu |
 | 💬 **AI tools and chats** | **Claude:** game code · **Gemini:** Pandu pictures and Firebase setup · Screenshots of the game and my chats are in `screenshots/` |
 
 ---
@@ -32,7 +33,7 @@ More game screens: [login](screenshots/game-1-login.png), [menu](screenshots/gam
 |---|---|---|---|---|
 | **1. The interface** | A bamboo scene with plain buttons | I chose the look: a warm, kid-friendly garden with trees, a fence, flowers, a butterfly, big round buttons, and apples, oranges and bananas. | A happy place makes a small child want to play. A garden fits feeding fruit. | [first UI](screenshots/chat-4-first-ui.png), [garden](screenshots/chat-5-garden.png) |
 | **2. Pandu's reactions** | Draw Pandu in code (SVG) | I chose his feelings: hungry, sad, crying when the child waits, and happy when the count is right. I made the pictures in Gemini and animated them with CSS in the game code (Claude). | He is hungry, so his feelings give the child a reason to feed him. | [Gemini pictures](screenshots/chat-6-gemini-panda.png) |
-| **3. The game flow** | A "Done" button to end each round | I chose the order: Start → Login → Menu → rounds. Each round ends by itself at the right number, with no button. | A small child should not need an extra button, and it removes the confusing "too many" case. | [Done button](screenshots/chat-2-done-button.png) |
+| **3. The game flow** | A "Done" button to end each round | I chose the game flow: Start → Login → Play → Game → Complete. Each round completes by itself at the right number. | The child just plays from start to finish with nothing extra to learn, and a round can never go past the right number, so there is no confusing "too many" case. | [Done button](screenshots/chat-2-done-button.png) |
 
 Files: `index.html`, `style.css`, `game.js`, `images/`.
 
