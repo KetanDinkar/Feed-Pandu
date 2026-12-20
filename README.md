@@ -1,48 +1,76 @@
 # 🐼 Feed Pandu
 
-A counting game for children aged 3 to 6. Pandu the panda is hungry, and the child feeds him the right number of fruit, from 1 to 5. A parent logs in, so the child's stars and games played are saved.
+> **A learning game for young children (ages 3 to 6)**, made for a small early learning app. The child learns to count from 1 to 5 by feeding hungry Pandu the panda, one fruit at a time. A parent logs in, so the child's progress is saved and the parent can see how their child is learning.
 
-- **Live link:** https://feed-the-pandu-78b65.web.app/
-- **Test parents:** `parent1@gmail.com` / `1234567` and `parent2@gmail.com` / `12345678`
-- **Built with:** HTML, CSS, JavaScript, Firebase (Auth, Firestore, Hosting). Setup steps in `SETUP.md`.
-- **AI tools:** Claude for the game, login and saving code. Gemini for the Pandu pictures and Firebase setup. All chat screenshots are in `screenshots/`.
+**Built with:** HTML, CSS, JavaScript · Firebase Auth, Firestore and Hosting · Setup steps in `SETUP.md`
+
+| | |
+|---|---|
+| 🎮 **Live link** | https://feed-the-pandu-78b65.web.app/ |
+| 👨‍👩‍👧 **Test parents** | **Parent 1:** `parent1@gmail.com` / `1234567` · **Parent 2:** `parent2@gmail.com` / `12345678` |
+| 💬 **AI tools and chats** | **Claude:** game programming · **Gemini:** Pandu design and Firebase setup · Screenshots of the game and my chats are in `screenshots/` |
+
+---
 
 ## How it works
-- A parent logs in or signs up, then taps Play.
-- The child plays 5 rounds. Each asks for a number from 1 to 5, and the child taps fruit to feed Pandu.
-- Each round ends by itself at the right number. Stars and games played are saved per parent in Firestore.
+
+- A parent logs in or creates an account, then taps Play.
+- The child plays 5 rounds, each asking for a number from 1 to 5, and feeds Pandu by tapping fruit.
+- Stars and games played are saved for each parent in Firestore, so the parent can see how their child is progressing, and it is still there next time.
+
+| Hungry | Sad, still hungry | Crying | Pandu is full |
+|:---:|:---:|:---:|:---:|
+| ![Pandu hungry](screenshots/game-3-hungry.png) | ![Pandu sad](screenshots/game-4-sad.png) | ![Pandu crying](screenshots/game-5-cry.png) | ![Pandu is full](screenshots/game-6-full.png) |
+
+More game screens: [login](screenshots/game-1-login.png), [menu](screenshots/game-2-menu.png).
+
+---
 
 ## 3 decisions where I did not take the AI's first suggestion
-1. **The interface**
-   - AI suggested: a bamboo scene with plain buttons.
-   - I did: a warm garden with trees, fence, flowers and a butterfly, big round buttons, and apples, oranges and bananas.
-   - Why: a joyful place makes a small child want to play, and a garden fits feeding fruit.
-   - Where: `index.html`, `style.css` · chats: [first UI](screenshots/chat-4-first-ui.png), [garden](screenshots/chat-5-garden.png)
-2. **Pandu's reactions**
-   - AI suggested: draw Pandu in code (SVG).
-   - I did: designed his moods (hungry, sad, crying, happy) as pictures in Gemini, then animated them with CSS.
-   - Why: his feelings give the child a reason to feed him.
-   - Where: `images/`, `style.css`, `game.js` · chat: [Gemini pictures](screenshots/chat-6-gemini-panda.png)
-3. **The game flow**
-   - AI suggested: a "Done" button to end each round.
-   - I did: Start → Login → Menu → rounds, and each round ends by itself at the right number.
-   - Why: a small child should not need an extra button, and it removes the confusing "too many" case.
-   - Where: `game.js`, `index.html` · chat: [Done button](screenshots/chat-2-done-button.png)
 
-## Known issue
-- **Pandu's pictures do not match perfectly.** They were made one by one, so size and pose differ a little between moods.
-  - Steps: log in, play a round, wait without tapping, and watch Pandu change from hungry to sad to crying.
+| Decision | AI's first suggestion | What I decided | Why | AI chat |
+|---|---|---|---|---|
+| **1. The interface** | A bamboo scene with plain buttons | I decided how it looks: a warm, kid-friendly garden with trees, fence, flowers, a butterfly, big round buttons, and apples, oranges and bananas. | A joyful place makes a small child want to play. A garden fits feeding fruit. | [first UI](screenshots/chat-4-first-ui.png), [garden](screenshots/chat-5-garden.png) |
+| **2. Pandu's reactions** | Draw Pandu in code (SVG) | I decided his feelings: hungry, sad, crying when the child waits, happy when the count is right. I designed the pictures in Gemini and animated them with CSS in the game code (Claude). | He is hungry, so his feelings give the child a reason to feed him. | [Gemini pictures](screenshots/chat-6-gemini-panda.png) |
+| **3. The game flow** | A "Done" button to end each round | I decided the order: Start → Login → Menu → rounds. Each round ends by itself at the right number, with no button. | A small child should not need an extra button, and it removes the confusing "too many" case. | [Done button](screenshots/chat-2-done-button.png) |
 
-## With 2 more days (in priority order)
-1. Redraw all Pandu frames as one matching set with smoother animation.
-2. Voice and sounds ("Feed me 3!", munch, cry, cheer) so children who cannot read can learn.
-3. Counting up to 10, colors, shapes, and simple adding.
-4. Rewards: stickers, star streaks, and new things to unlock in the garden.
-5. Adaptive learning: repeat hard numbers, then move to harder levels.
-6. Parent tools: progress report, several child profiles, password reset.
-7. Tighter Firestore rules, automated tests, and testing on iOS Safari and small Android phones.
+Files: `index.html`, `style.css`, `game.js`, `images/`.
+
+---
+
+## Challenges I faced (in the order I built the game)
+
+| Step | Challenge | How I solved it |
+|:---:|---|---|
+| 1 | **Unity or HTML?** | I compared both and chose HTML + Firebase: faster to build, easier to maintain, and the Firebase SDK works in the browser. ([chat](screenshots/chat-3-unity-vs-html.png)) |
+| 2 | **A warm, friendly look on every screen** | Sizes follow the screen, so Pandu, the garden, the plate and the buttons shrink and grow. |
+| 3 | **Making still pictures feel alive** | CSS scale and rotate for each feeling: hungry rocks and pulses, sad sways, crying shakes, happy bounces. |
+| 4 | **The feeding animation** | A tapped fruit flies to Pandu, then the circle fills. It took several tries to feel like real feeding. |
+| 5 | **A child who does not click** | After about 6 seconds without a tap, the fruit blinks, bounces and glows, and Pandu says "Feed me 4 more!". |
+| 6 | **Firebase for the first time** | Login, rules and hosting were hard at first. Gemini guided me through the Firebase setup, Claude wrote the login and saving code, and I created the project, 2 test accounts and the deploy myself. ([chat](screenshots/chat-7-backend.png)) |
+| 7 | **Known issue (still open)** | The Pandu pictures were made one by one, so size and pose differ a little between moods. Steps: play a round and wait without tapping, and watch Pandu change from hungry to sad to crying. |
+
+---
+
+## Future scope (with 2 more days, in priority order)
+
+1. **Consistent Pandu:** redraw all his frames as one matching set, with smoother animation.
+2. **Voice and sounds:** Pandu says "Feed me 3!", with munch, cry and cheer sounds, so children who cannot read can learn numbers by hearing.
+3. **More ways to learn and play:** counting up to 10, colors, shapes, matching fruit, and simple adding ("2 apples + 1 apple").
+4. **Rewards for fun:** stickers, collecting fruit, star streaks, and unlocking new things in the garden or new looks for Pandu.
+5. **Learning that adapts:** repeat the numbers a child finds hard, and move from easy to harder levels.
+6. **Parent tools:** a progress report, several child profiles per parent, and password reset.
+7. **Quality:** tighter Firestore rules, automated tests, and testing on iOS Safari and small Android phones.
+
+---
 
 ## Time spent
-- **About 4.5 hours in total.**
-  - Front end (screens, garden, Pandu animations, game flow): 1.5 to 2 hours.
-  - Learning Firebase integration (login, Firestore, hosting): about 2.5 to 3 hours.
+
+**Total: about 4.5 hours**
+
+| Part | Time |
+|---|---|
+| Front end (screens, garden, Pandu animations, game flow) | 1.5 to 2 hours |
+| Learning how to integrate with Firebase (login integration, Firestore, hosting) | about 2.5 to 3 hours |
+
+Firebase took longer than the front end because it was new to me.
